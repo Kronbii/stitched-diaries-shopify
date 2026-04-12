@@ -1,0 +1,187 @@
+{
+  "sections": {
+    "stitched-hero": {
+      "type": "stitched-hero",
+      "settings": {
+        "eyebrow": "Handcrafted with love",
+        "heading": "Every stitch _em_tells_/em_ a story",
+        "subheading": "Discover beautiful knitting & stitching patterns — crafted for makers of all levels.",
+        "button1_label": "Shop Patterns",
+        "button1_link": "shopify://collections/all",
+        "button2_label": "Our Story",
+        "button2_link": "shopify://pages/about",
+        "overlay_opacity": 50,
+        "hero_height": "90vh",
+        "content_alignment": "center",
+        "content_width": 75,
+        "show_scroll_indicator": true
+      }
+    },
+    "pattern-categories": {
+      "type": "pattern-categories",
+      "blocks": {
+        "cat-knitting": {
+          "type": "category",
+          "settings": {
+            "tag": "Patterns",
+            "title": "Knitting Patterns",
+            "description": "From cozy scarves to intricate sweaters — patterns for every skill level.",
+            "link": "shopify://collections/knitting-patterns"
+          }
+        },
+        "cat-stitch": {
+          "type": "category",
+          "settings": {
+            "tag": "Patterns",
+            "title": "Cross-Stitch & Embroidery",
+            "description": "Frame-worthy designs for walls, hoops, and gifts you'll treasure forever.",
+            "link": "shopify://collections/cross-stitch-embroidery"
+          }
+        },
+        "cat-accessories": {
+          "type": "category",
+          "settings": {
+            "tag": "Collections",
+            "title": "Accessories & Notions",
+            "description": "Tools, yarn guides, and accessory patterns to complete your craft.",
+            "link": "shopify://collections/accessories"
+          }
+        }
+      },
+      "block_order": ["cat-knitting", "cat-stitch", "cat-accessories"],
+      "settings": {
+        "eyebrow": "Browse by craft",
+        "heading": "What will you make today?",
+        "background_color": "#F0E8DE"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "New & Popular Patterns",
+        "heading_size": "h2",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "show_view_all": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 44,
+        "padding_bottom": 44,
+        "quick_add": "none"
+      }
+    },
+    "craft-testimonials": {
+      "type": "craft-testimonials",
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The patterns are so well-written and the instructions are crystal clear. I finished my first sweater in a week!",
+            "author": "Sarah M.",
+            "location": "Portland, OR"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "I'm a complete beginner and these patterns made me feel like a pro. The step-by-step photos are everything.",
+            "author": "Priya K.",
+            "location": "London, UK"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Instant PDF download is so convenient. I've bought 12 patterns so far and every single one is beautiful.",
+            "author": "Emma L.",
+            "location": "Toronto, CA"
+          }
+        }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "eyebrow": "Loved by makers",
+        "heading": "What our community says"
+      }
+    },
+    "craft-values": {
+      "type": "craft-values",
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": { "icon": "star", "title": "100% Curated Patterns", "text": "Every pattern is carefully designed, tested by real makers, and refined until perfect." }
+        },
+        "v2": {
+          "type": "value",
+          "settings": { "icon": "heart", "title": "Beginner Friendly", "text": "Clear instructions, step-by-step photos, and skill ratings make every pattern approachable." }
+        },
+        "v3": {
+          "type": "value",
+          "settings": { "icon": "download", "title": "Instant PDF Download", "text": "Get your pattern the moment you order — no waiting, no shipping, just pure making." }
+        },
+        "v4": {
+          "type": "value",
+          "settings": { "icon": "lock", "title": "Secure Checkout", "text": "Safe checkout, lifetime access to your downloads, and a 30-day satisfaction guarantee." }
+        }
+      },
+      "block_order": ["v1", "v2", "v3", "v4"],
+      "settings": {
+        "eyebrow": "Why choose us",
+        "heading": "Made with care, crafted for you"
+      }
+    },
+    "instagram-feed": {
+      "type": "instagram-feed",
+      "blocks": {
+        "ig1": { "type": "post", "settings": { "caption": "Morning light and yarn — the perfect combination \u2728" } },
+        "ig2": { "type": "post", "settings": { "caption": "New cross-stitch pattern just dropped \ud83e\uddf5" } },
+        "ig3": { "type": "post", "settings": { "caption": "WIP Wednesday — halfway through this cosy autumn sweater \ud83c\udf42" } },
+        "ig4": { "type": "post", "settings": { "caption": "Coffee, needles, and a good podcast. That's the vibe." } },
+        "ig5": { "type": "post", "settings": { "caption": "Your finished objects make our hearts sing \ud83d\udc95" } },
+        "ig6": { "type": "post", "settings": { "caption": "Pack your craft bag — new beginner bundles are live!" } }
+      },
+      "block_order": ["ig1", "ig2", "ig3", "ig4", "ig5", "ig6"],
+      "settings": {
+        "heading": "Follow our journey",
+        "instagram_handle": "stitchedsoul"
+      }
+    },
+    "email-signup": {
+      "type": "email-signup-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": { "heading": "Join the Stitched Soul community", "heading_size": "h2" }
+        },
+        "subtext": {
+          "type": "paragraph",
+          "settings": { "paragraph": "<p>Get pattern inspiration, new releases, and 10% off your first order.<\/p>" }
+        }
+      },
+      "block_order": ["heading", "subtext"],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "stitched-hero",
+    "pattern-categories",
+    "featured_collection",
+    "craft-testimonials",
+    "craft-values",
+    "instagram-feed",
+    "email-signup"
+  ]
+}

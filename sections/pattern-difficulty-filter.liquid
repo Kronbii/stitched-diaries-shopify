@@ -1,0 +1,237 @@
+{% style %}
+  #shopify-section-{{ section.id }} .ss-diff-filter {
+    position:         sticky;
+    top:              0;
+    z-index:          100;
+    background-color: var(--ss-warm-white);
+    border-bottom:    1.5px solid var(--ss-linen-dark);
+    padding-block:    1.4rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-diff-filter__inner {
+    display:     flex;
+    flex-wrap:   wrap;
+    align-items: center;
+    gap:         0.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-diff-filter__label {
+    font-family:    var(--ss-font-body);
+    font-size:      1.25rem;
+    font-weight:    700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--ss-taupe);
+    margin-right:   0.4rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-diff-filter__pill {
+    display:        inline-flex;
+    align-items:    center;
+    padding:        0.6rem 1.6rem;
+    border-radius:  var(--ss-radius-pill);
+    font-family:    var(--ss-font-body);
+    font-size:      1.25rem;
+    font-weight:    700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border:         1.5px solid var(--ss-linen-dark);
+    color:          var(--ss-taupe);
+    background:     transparent;
+    transition:     all var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-diff-filter__pill:hover {
+    border-color: var(--ss-terracotta);
+    color:        var(--ss-terracotta);
+  }
+  #shopify-section-{{ section.id }} .ss-diff-filter__pill.is-active {
+    border-color:     var(--ss-terracotta);
+    background-color: var(--ss-terracotta);
+    color:            var(--ss-warm-white);
+  }
+
+  #shopify-section-{{ section.id }} .ss-diff-filter__pill--beginner.is-active {
+    background-color: #155724;
+    border-color:     #155724;
+  }
+  #shopify-section-{{ section.id }} .ss-diff-filter__pill--intermediate.is-active {
+    background-color: #856404;
+    border-color:     #856404;
+  }
+  #shopify-section-{{ section.id }} .ss-diff-filter__pill--advanced.is-active {
+    background-color: #721C24;
+    border-color:     #721C24;
+  }
+
+  @media (max-width: 599px) {
+    #shopify-section-{{ section.id }} .ss-diff-filter {
+      position: relative;
+      top: auto;
+    }
+    #shopify-section-{{ section.id }} .ss-diff-filter__inner {
+      overflow-x:     auto;
+      flex-wrap:      nowrap;
+      padding-bottom: 0.4rem;
+      scrollbar-width: none;
+    }
+    #shopify-section-{{ section.id }} .ss-diff-filter__inner::-webkit-scrollbar { display: none; }
+  }
+{% endstyle %}
+
+{%- if section.settings.show_difficulty_filter -%}
+  {%- liquid
+    assign current_difficulty = request.url | split: 'filter.p.m.custom.difficulty=' | last | split: '&' | first | downcase
+    if request.url contains 'filter.p.m.custom.difficulty='
+      assign has_filter = true
+    else
+      assign has_filter = false
+    endif
+
+    assign base_url = collection.url | default: request.path
+    assign base_url_with_sort = ''
+
+    if request.url contains 'sort_by='
+      assign sort_part = request.url | split: 'sort_by=' | last | split: '&' | first
+      assign base_url_with_sort = base_url | append: '?sort_by=' | append: sort_part
+    else
+      assign base_url_with_sort = base_url
+    endif
+  -%}
+
+  <nav
+    class="ss-diff-filter"
+    id="shopify-section-{{ section.id }}"
+    aria-label="Filter patterns by difficulty"
+  >
+    <div class="ss-container">
+      <div class="ss-diff-filter__inner">
+        <span class="ss-diff-filter__label">Difficulty:</span>
+
+        <a
+          href="{{ base_url_with_sort }}"
+          class="ss-diff-filter__pill{% unless has_filter %} is-active{% endunless %}"
+          aria-current="{% unless has_filter %}page{% endunless %}"
+        >
+          {{ section.settings.label_all | default: 'All Levels' }}
+        </a>
+
+        {%- assign difficulties = 'beginner,intermediate,advanced' | split: ',' -%}
+        {%- for diff in difficulties -%}
+          {%- liquid
+            case diff
+              when 'beginner'     then assign diff_label = section.settings.label_beginner | default: 'Beginner'
+              when 'intermediate' then assign diff_label = section.settings.label_intermediate | default: 'Intermediate'
+              when 'advanced'     then assign diff_label = section.settings.label_advanced | default: 'Advanced'
+            endcase
+
+            if base_url_with_sort contains '?'
+              assign diff_url = base_url_with_sort | append: '&filter.p.m.custom.difficulty=' | append: diff
+            else
+              assign diff_url = base_url_with_sort | append: '?filter.p.m.custom.difficulty=' | append: diff
+            endif
+
+            assign is_active = false
+            if has_filter and current_difficulty == diff
+              assign is_active = true
+            endif
+          -%}
+          <a
+            href="{{ diff_url }}"
+            class="ss-diff-filter__pill ss-diff-filter__pill--{{ diff }}{% if is_active %} is-active{% endif %}"
+            aria-current="{% if is_active %}page{% endif %}"
+          >
+            {{ diff_label }}
+          </a>
+        {%- endfor -%}
+
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign custom_diff = block.settings.value | handleize
+            if base_url_with_sort contains '?'
+              assign custom_url = base_url_with_sort | append: '&filter.p.m.custom.difficulty=' | append: custom_diff
+            else
+              assign custom_url = base_url_with_sort | append: '?filter.p.m.custom.difficulty=' | append: custom_diff
+            endif
+            assign custom_active = false
+            if has_filter and current_difficulty == custom_diff
+              assign custom_active = true
+            endif
+          -%}
+          <a
+            href="{{ custom_url }}"
+            class="ss-diff-filter__pill{% if custom_active %} is-active{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {{ block.settings.label }}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Difficulty Filter Bar",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_difficulty_filter",
+      "label": "Show difficulty filter bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "label_all",
+      "label": "'All levels' label",
+      "default": "All Levels"
+    },
+    {
+      "type": "text",
+      "id": "label_beginner",
+      "label": "Beginner label",
+      "default": "Beginner"
+    },
+    {
+      "type": "text",
+      "id": "label_intermediate",
+      "label": "Intermediate label",
+      "default": "Intermediate"
+    },
+    {
+      "type": "text",
+      "id": "label_advanced",
+      "label": "Advanced label",
+      "default": "Advanced"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom_level",
+      "name": "Custom difficulty level",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Display label",
+          "default": "Expert"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Filter value (must match metafield)",
+          "default": "expert"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Difficulty Filter Bar"
+    }
+  ]
+}
+{% endschema %}

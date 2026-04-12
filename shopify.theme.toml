@@ -1,0 +1,25 @@
+# Shopify Theme Configuration
+# Generated for: Stitched Soul
+# Theme base: Dawn v15.4.1
+#
+# To connect to your store:
+#   1. Install Shopify CLI: https://shopify.dev/docs/storefronts/tools/cli/install
+#   2. Authenticate: shopify auth login --store=YOUR-STORE.myshopify.com
+#   3. Replace "your-store.myshopify.com" below with your actual store domain
+#   4. Run: shopify theme dev   (to preview locally)
+#   5. Run: shopify theme push  (to deploy to Shopify)
+#
+# Documentation: https://shopify.dev/docs/storefronts/themes/tools/cli/theme-commands
+
+[environments.production]
+store    = "your-store.myshopify.com"
+password = ""            # Leave empty — CLI will prompt (or set SHOPIFY_CLI_THEME_TOKEN env var)
+theme_id = ""            # Fill in after first push (get from Shopify Admin > Online Store > Themes)
+ignore   = [
+  "config/settings_data.json"   # Don't overwrite live settings on push
+]
+
+[environments.development]
+store    = "your-store.myshopify.com"
+password = ""
+ignore   = []

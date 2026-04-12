@@ -1,0 +1,272 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background-color: var(--ss-linen);
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__grid {
+    display:               grid;
+    grid-template-columns: 1fr 1fr;
+    gap:                   clamp(4rem, 7vw, 8rem);
+    align-items:           center;
+  }
+
+  #shopify-section-{{ section.id }}.ss-about--image-right .ss-about__media {
+    order: 2;
+  }
+  #shopify-section-{{ section.id }}.ss-about--image-right .ss-about__content {
+    order: 1;
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__media {
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__img-wrap {
+    position:      relative;
+    border-radius: var(--ss-radius-xl);
+    overflow:      hidden;
+    aspect-ratio:  4/5;
+    box-shadow:    var(--ss-shadow-medium);
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__img-wrap::before {
+    content:       '';
+    position:      absolute;
+    inset:         -1.5rem;
+    border:        2.5px solid var(--ss-terracotta);
+    border-radius: calc(var(--ss-radius-xl) + 1.5rem);
+    z-index:       -1;
+    opacity:       0.35;
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__img {
+    width:      100%;
+    height:     100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  #shopify-section-{{ section.id }} .ss-about__img-wrap:hover .ss-about__img {
+    transform: scale(1.03);
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__img-badge {
+    position:         absolute;
+    bottom:           -2rem;
+    {% if section.settings.image_position == 'left' %}right: -2rem;{% else %}left: -2rem;{% endif %}
+    background-color: var(--ss-terracotta);
+    color:            var(--ss-warm-white);
+    border-radius:    var(--ss-radius-lg);
+    padding:          1.8rem 2.2rem;
+    text-align:       center;
+    box-shadow:       var(--ss-shadow-medium);
+  }
+  #shopify-section-{{ section.id }} .ss-about__img-badge-number {
+    display:     block;
+    font-family: var(--ss-font-heading);
+    font-size:   3.6rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  #shopify-section-{{ section.id }} .ss-about__img-badge-label {
+    display:        block;
+    font-family:    var(--ss-font-body);
+    font-size:      1.15rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity:        0.9;
+    margin-top:     0.3rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__content {
+    padding-block: 2rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-about__body {
+    font-family: var(--ss-font-body);
+    font-size:   1.65rem;
+    line-height: 1.8;
+    color:       var(--ss-taupe);
+    margin:      0 0 3rem;
+  }
+  #shopify-section-{{ section.id }} .ss-about__body p { margin: 0 0 1.4em; }
+  #shopify-section-{{ section.id }} .ss-about__body p:last-child { margin-bottom: 0; }
+
+  #shopify-section-{{ section.id }} .ss-about__signature {
+    font-family: var(--ss-font-heading);
+    font-style:  italic;
+    font-size:   2rem;
+    color:       var(--ss-terracotta);
+    margin-bottom: 2.4rem;
+    display:     block;
+  }
+
+  @media (max-width: 899px) {
+    #shopify-section-{{ section.id }} .ss-about__grid {
+      grid-template-columns: 1fr;
+      gap: clamp(3rem, 6vw, 5rem);
+    }
+    #shopify-section-{{ section.id }}.ss-about--image-right .ss-about__media { order: 0; }
+    #shopify-section-{{ section.id }}.ss-about--image-right .ss-about__content { order: 0; }
+    #shopify-section-{{ section.id }} .ss-about__img-wrap { aspect-ratio: 16/9; }
+    #shopify-section-{{ section.id }} .ss-about__img-badge {
+      bottom: -1.5rem;
+      right:  1.5rem;
+      left: auto;
+    }
+  }
+{% endstyle %}
+
+<div
+  class="ss-section-pad ss-about{% if section.settings.image_position == 'right' %} ss-about--image-right{% endif %}"
+  id="shopify-section-{{ section.id }}"
+>
+  <div class="ss-container">
+    <div class="ss-about__grid">
+
+      <div class="ss-about__media">
+        <div class="ss-about__img-wrap">
+          {%- if section.settings.image != blank -%}
+            <img
+              src="{{ section.settings.image | image_url: width: 900 }}"
+              srcset="
+                {{ section.settings.image | image_url: width: 600 }}  600w,
+                {{ section.settings.image | image_url: width: 900 }}  900w,
+                {{ section.settings.image | image_url: width: 1200 }} 1200w
+              "
+              sizes="(max-width: 899px) 100vw, 50vw"
+              alt="{{ section.settings.image.alt | escape | default: 'About Stitched Soul' }}"
+              class="ss-about__img"
+              loading="lazy"
+              width="{{ section.settings.image.width }}"
+              height="{{ section.settings.image.height }}"
+            >
+          {%- else -%}
+            <div class="ss-about__img" style="background: linear-gradient(135deg, var(--ss-dusty-rose-light) 0%, var(--ss-linen-dark) 100%); height: 100%;"></div>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.badge_number != blank -%}
+          <div class="ss-about__img-badge">
+            <span class="ss-about__img-badge-number">{{ section.settings.badge_number }}</span>
+            <span class="ss-about__img-badge-label">{{ section.settings.badge_label | default: 'Patterns' }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="ss-about__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="ss-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="ss-heading">{{ section.settings.heading }}</h2>
+        <hr class="ss-divider" role="presentation">
+
+        {%- if section.settings.body_html != blank -%}
+          <div class="ss-about__body">{{ section.settings.body_html }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.signature != blank -%}
+          <span class="ss-about__signature">{{ section.settings.signature }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank -%}
+          <a
+            href="{{ section.settings.cta_link | default: '/collections/all' }}"
+            class="ss-btn ss-btn--primary"
+          >
+            {{ section.settings.cta_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About — Our Story",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Our story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stitched with soul, made for makers"
+    },
+    {
+      "type": "richtext",
+      "id": "body_html",
+      "label": "Story text",
+      "default": "<p>Stitched Soul was born from a love of slow craft — the kind that asks you to sit still, breathe, and create something beautiful with your hands.</p><p>We believe every pattern should feel like a conversation: clear enough to follow, creative enough to inspire. All our designs are tested by real makers, from beginners finding their first yarn to experienced artisans pushing their craft forward.</p>"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signature / founder name",
+      "default": "— Maya & the Stitched Soul team"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop All Patterns"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Story image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left",  "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Stats Badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_number",
+      "label": "Badge number",
+      "default": "200+"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Badge label",
+      "default": "Patterns"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About — Our Story"
+    }
+  ]
+}
+{% endschema %}

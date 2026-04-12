@@ -1,0 +1,277 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background-color: var(--ss-cream);
+  }
+
+  #shopify-section-{{ section.id }} .ss-faq__list {
+    max-width: 80rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-faq__item {
+    border:        1.5px solid var(--ss-linen-dark);
+    border-radius: var(--ss-radius-md);
+    background:    var(--ss-warm-white);
+    overflow:      hidden;
+    transition:    box-shadow var(--ss-transition), border-color var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-faq__item[open] {
+    border-color: var(--ss-terracotta);
+    box-shadow:   var(--ss-shadow-soft);
+  }
+
+  #shopify-section-{{ section.id }} .ss-faq__question {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             1.6rem;
+    padding:         2rem 2.4rem;
+    cursor:          pointer;
+    list-style:      none;
+    font-family:     var(--ss-font-heading);
+    font-size:       clamp(1.7rem, 2vw, 1.95rem);
+    font-weight:     600;
+    color:           var(--ss-charcoal);
+    line-height:     1.35;
+    user-select:     none;
+    transition:      color var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-faq__item[open] .ss-faq__question {
+    color: var(--ss-terracotta);
+  }
+  #shopify-section-{{ section.id }} .ss-faq__question::-webkit-details-marker,
+  #shopify-section-{{ section.id }} .ss-faq__question::marker {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .ss-faq__question:focus-visible {
+    outline:        2px solid var(--ss-terracotta);
+    outline-offset: -2px;
+  }
+
+  #shopify-section-{{ section.id }} .ss-faq__icon {
+    width:       2.4rem;
+    height:      2.4rem;
+    min-width:   2.4rem;
+    border:      1.5px solid var(--ss-linen-dark);
+    border-radius: 50%;
+    display:     flex;
+    align-items: center;
+    justify-content: center;
+    position:    relative;
+    transition:  border-color var(--ss-transition), background-color var(--ss-transition), transform var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-faq__item[open] .ss-faq__icon {
+    border-color:     var(--ss-terracotta);
+    background-color: var(--ss-terracotta);
+    transform:        rotate(45deg);
+  }
+
+  #shopify-section-{{ section.id }} .ss-faq__icon::before,
+  #shopify-section-{{ section.id }} .ss-faq__icon::after {
+    content:          '';
+    position:         absolute;
+    background-color: var(--ss-taupe);
+    border-radius:    1px;
+    transition:       background-color var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-faq__icon::before {
+    width: 1rem; height: 1.5px;
+  }
+  #shopify-section-{{ section.id }} .ss-faq__icon::after {
+    width: 1.5px; height: 1rem;
+  }
+  #shopify-section-{{ section.id }} .ss-faq__item[open] .ss-faq__icon::before,
+  #shopify-section-{{ section.id }} .ss-faq__item[open] .ss-faq__icon::after {
+    background-color: var(--ss-warm-white);
+  }
+
+  #shopify-section-{{ section.id }} .ss-faq__answer {
+    padding:     0 2.4rem 2.4rem;
+    font-family: var(--ss-font-body);
+    font-size:   1.55rem;
+    line-height: 1.8;
+    color:       var(--ss-taupe);
+  }
+  #shopify-section-{{ section.id }} .ss-faq__answer p { margin: 0 0 1em; }
+  #shopify-section-{{ section.id }} .ss-faq__answer p:last-child { margin-bottom: 0; }
+  #shopify-section-{{ section.id }} .ss-faq__answer a {
+    color:           var(--ss-terracotta);
+    text-decoration: underline;
+  }
+
+  #shopify-section-{{ section.id }} .ss-faq__contact {
+    text-align:    center;
+    margin-top:    clamp(3rem, 4vw, 4.5rem);
+    padding:       clamp(2.4rem, 3.5vw, 3.6rem);
+    background:    var(--ss-linen);
+    border-radius: var(--ss-radius-lg);
+    max-width:     60rem;
+    margin-inline: auto;
+  }
+  #shopify-section-{{ section.id }} .ss-faq__contact-text {
+    font-family:   var(--ss-font-body);
+    font-size:     1.55rem;
+    color:         var(--ss-taupe);
+    margin-bottom: 1.6rem;
+  }
+{% endstyle %}
+
+<div class="ss-section-pad" id="shopify-section-{{ section.id }}">
+  <div class="ss-container">
+
+    <div class="ss-section-intro ss-text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="ss-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="ss-heading">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="ss-subheading ss-text-center" style="margin-inline: auto;">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+      <hr class="ss-divider ss-divider--center" role="presentation">
+    </div>
+
+    <div class="ss-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="ss-faq__item" {{ block.shopify_attributes }}>
+          <summary class="ss-faq__question">
+            {{ block.settings.question }}
+            <span class="ss-faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ss-faq__answer">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_contact_prompt -%}
+      <div class="ss-faq__contact">
+        <p class="ss-faq__contact-text">{{ section.settings.contact_text | default: "Still have questions? We'd love to help." }}</p>
+        <a href="{{ section.settings.contact_link | default: '/pages/contact' }}" class="ss-btn ss-btn--primary">
+          {{ section.settings.contact_label | default: 'Contact Us' }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Got questions?"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Contact Prompt"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_prompt",
+      "label": "Show contact block below FAQs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_text",
+      "label": "Contact block text",
+      "default": "Still have questions? We'd love to help."
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Contact button label",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question & Answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I download my pattern?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>After completing your purchase, you'll receive an email with a download link. You can also access all your purchased patterns anytime in your account under 'Orders'.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I download my pattern after purchasing?",
+            "answer": "<p>After completing your purchase, you'll receive an email with a secure download link. You can also log in to your account and find your downloads under 'Order History' at any time.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What format are the patterns in?",
+            "answer": "<p>All patterns are delivered as high-quality PDF files, optimised for both screen reading and printing. Each PDF includes full colour charts, written instructions, and material lists.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Are patterns suitable for beginners?",
+            "answer": "<p>Yes! Every pattern is tagged with a difficulty level — Beginner, Intermediate, or Advanced — so you can find the perfect project for your skill level. Beginner patterns include extra explanation and photos.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can I print my purchased patterns?",
+            "answer": "<p>Absolutely. Your patterns are licensed for personal use and can be printed as many times as you like for your own making. Please don't share or resell the files.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you accept returns or refunds?",
+            "answer": "<p>Because patterns are digital downloads, we can't accept returns once a file has been accessed. However, if you experience any technical issue with your download, reach out and we'll sort it out immediately.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,216 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background-color: var(--ss-warm-white);
+  }
+
+  #shopify-section-{{ section.id }} .ss-values__grid {
+    display:               grid;
+    grid-template-columns: repeat({{ section.blocks.size | at_most: 4 }}, 1fr);
+    gap:                   clamp(2rem, 3vw, 3rem);
+  }
+
+  #shopify-section-{{ section.id }} .ss-value {
+    text-align: center;
+    padding:    clamp(2.4rem, 3.5vw, 3.6rem) clamp(1.6rem, 2.5vw, 2.8rem);
+    border:     1.5px solid var(--ss-linen-dark);
+    border-radius: var(--ss-radius-lg);
+    transition: box-shadow var(--ss-transition), transform var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-value:hover {
+    box-shadow: var(--ss-shadow-hover);
+    transform:  translateY(-4px);
+  }
+
+  #shopify-section-{{ section.id }} .ss-value__icon-wrap {
+    width:            6.4rem;
+    height:           6.4rem;
+    border-radius:    50%;
+    background-color: var(--ss-linen);
+    display:          flex;
+    align-items:      center;
+    justify-content:  center;
+    margin:           0 auto 2rem;
+    transition:       background-color var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-value:hover .ss-value__icon-wrap {
+    background-color: var(--ss-dusty-rose-light);
+  }
+
+  #shopify-section-{{ section.id }} .ss-value__icon-wrap svg {
+    width:  3rem;
+    height: 3rem;
+    color:  var(--ss-terracotta);
+  }
+
+  #shopify-section-{{ section.id }} .ss-value__title {
+    font-family:  var(--ss-font-heading);
+    font-size:    1.9rem;
+    font-weight:  600;
+    color:        var(--ss-charcoal);
+    margin:       0 0 1rem;
+    line-height:  1.3;
+  }
+
+  #shopify-section-{{ section.id }} .ss-value__text {
+    font-family: var(--ss-font-body);
+    font-size:   1.45rem;
+    line-height: 1.7;
+    color:       var(--ss-taupe);
+    margin:      0;
+  }
+
+  @media (max-width: 899px) {
+    #shopify-section-{{ section.id }} .ss-values__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 499px) {
+    #shopify-section-{{ section.id }} .ss-values__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstyle %}
+
+{%- liquid
+  assign icon_yarn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 4 10 14.5 14.5 0 0 0 4 10"/><path d="M2 11.5a14.5 14.5 0 0 0 10 .5 14.5 14.5 0 0 0 10 .5"/></svg>'
+  assign icon_needle = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20.45 4.55-8.9 8.9a1 1 0 0 0 0 1.41l.89.89a1 1 0 0 0 1.41 0l8.9-8.9A3 3 0 0 0 20.45 4.55z"/><path d="M3.55 19.45 4.44 20.34a1.001 1.001 0 0 0 1.41 0l6.37-6.37-3.18-3.18L2.67 17.16a1 1 0 0 0 0 1.41z"/><path d="m17.66 6.34-3 3"/></svg>'
+  assign icon_download = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
+  assign icon_heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+  assign icon_star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  assign icon_lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+-%}
+
+<div class="ss-section-pad" style="background-color: var(--ss-warm-white);" id="shopify-section-{{ section.id }}">
+  <div class="ss-container">
+
+    <div class="ss-section-intro ss-text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="ss-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="ss-heading">{{ section.settings.heading }}</h2>
+      <hr class="ss-divider ss-divider--center" role="presentation">
+    </div>
+
+    <div class="ss-values__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          case block.settings.icon
+            when 'yarn'     then assign icon_svg = icon_yarn
+            when 'needle'   then assign icon_svg = icon_needle
+            when 'download' then assign icon_svg = icon_download
+            when 'heart'    then assign icon_svg = icon_heart
+            when 'star'     then assign icon_svg = icon_star
+            when 'lock'     then assign icon_svg = icon_lock
+            else                 assign icon_svg = icon_yarn
+          endcase
+        -%}
+        <div class="ss-value" {{ block.shopify_attributes }}>
+          <div class="ss-value__icon-wrap">
+            {{ icon_svg }}
+          </div>
+          <h3 class="ss-value__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="ss-value__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Brand Values",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Why choose us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made with care, crafted for you"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "yarn",     "label": "Yarn / Craft" },
+            { "value": "needle",   "label": "Needle / Tools" },
+            { "value": "download", "label": "Download / Digital" },
+            { "value": "heart",    "label": "Heart / Love" },
+            { "value": "star",     "label": "Star / Quality" },
+            { "value": "lock",     "label": "Lock / Secure" }
+          ],
+          "default": "yarn"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Curated Patterns"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Every pattern is carefully designed, tested by real makers, and refined until perfect."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Values",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "icon": "star",
+            "title": "100% Curated Patterns",
+            "text": "Every pattern is carefully designed, tested by real makers, and refined until perfect."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "icon": "heart",
+            "title": "Beginner Friendly",
+            "text": "Clear instructions, step-by-step photos, and skill ratings make every pattern approachable."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "icon": "download",
+            "title": "Instant PDF Download",
+            "text": "Get your pattern the moment you order — no waiting, no shipping, just pure making."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure & Easy Returns",
+            "text": "Safe checkout, lifetime access to your downloads, and a 30-day satisfaction guarantee."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

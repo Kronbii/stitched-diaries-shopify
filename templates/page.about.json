@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "about-story": {
+      "type": "about-story",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "Stitched with soul, made for makers",
+        "body_html": "<p>Stitched Soul was born from a love of slow craft — the kind that asks you to sit still, breathe, and create something beautiful with your hands.<\/p><p>We believe every pattern should feel like a conversation: clear enough to follow, creative enough to inspire. All our designs are tested by real makers, from beginners finding their first yarn to experienced artisans pushing their craft forward.<\/p>",
+        "signature": "— Maya & the Stitched Soul team",
+        "cta_label": "Shop All Patterns",
+        "cta_link": "shopify://collections/all",
+        "image_position": "left",
+        "badge_number": "200+",
+        "badge_label": "Patterns"
+      }
+    },
+    "craft-values": {
+      "type": "craft-values",
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": { "icon": "star", "title": "100% Curated", "text": "Every pattern is carefully designed, tested by real makers, and refined until perfect." }
+        },
+        "v2": {
+          "type": "value",
+          "settings": { "icon": "heart", "title": "Beginner Friendly", "text": "Clear instructions, step-by-step photos, and skill ratings make every pattern approachable." }
+        },
+        "v3": {
+          "type": "value",
+          "settings": { "icon": "download", "title": "Instant Download", "text": "Get your pattern the moment you order — no waiting, no shipping, just pure making." }
+        }
+      },
+      "block_order": ["v1", "v2", "v3"],
+      "settings": {
+        "eyebrow": "Our values",
+        "heading": "What we believe in"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Shop Our Patterns",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-2",
+        "show_view_all": true,
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "columns_mobile": "2",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": ["about-story", "craft-values", "featured-collection"]
+}

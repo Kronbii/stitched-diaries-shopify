@@ -1,0 +1,183 @@
+{%- if section.settings.show_popup -%}
+<div
+  class="ss-popup-overlay"
+  id="ss-newsletter-popup"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ss-popup-heading"
+  aria-hidden="true"
+>
+  <div class="ss-popup">
+    <button
+      class="ss-popup__close"
+      id="ss-popup-close"
+      aria-label="Close newsletter popup"
+      type="button"
+    >&times;</button>
+
+    {%- if section.settings.badge_text != blank -%}
+      <div class="ss-popup__badge">{{ section.settings.badge_text }}</div>
+    {%- endif -%}
+
+    <h2 class="ss-popup__heading" id="ss-popup-heading">
+      {{ section.settings.heading | replace: '_em_', '<em>' | replace: '_/em_', '</em>' }}
+    </h2>
+
+    {%- if section.settings.subtext != blank -%}
+      <p class="ss-popup__sub">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+
+    {%- form 'customer', id: 'ss-popup-form', class: 'ss-popup__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter-popup">
+      <input
+        type="email"
+        name="contact[email]"
+        id="ss-popup-email"
+        required
+        autocomplete="email"
+        placeholder="{{ section.settings.placeholder | default: 'Your email address' }}"
+        aria-label="Email address"
+      >
+      <button type="submit" class="ss-btn ss-btn--primary">
+        {{ section.settings.button_text | default: 'Get my discount' }}
+      </button>
+    {%- endform -%}
+
+    <button class="ss-popup__skip" id="ss-popup-skip" type="button" aria-label="No thanks">
+      {{ section.settings.skip_text | default: 'No thanks, I prefer to pay full price' }}
+    </button>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = 'ss_popup_dismissed';
+  var DELAY_MS    = {{ section.settings.delay_seconds | default: 4 | times: 1000 }};
+
+  function dismissPopup() {
+    sessionStorage.setItem(STORAGE_KEY, '1');
+    var overlay = document.getElementById('ss-newsletter-popup');
+    if (overlay) {
+      overlay.classList.remove('is-visible');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function openPopup() {
+    var overlay = document.getElementById('ss-newsletter-popup');
+    if (!overlay) return;
+    overlay.classList.add('is-visible');
+    overlay.setAttribute('aria-hidden', 'false');
+    // Focus the email input for accessibility
+    var emailInput = document.getElementById('ss-popup-email');
+    if (emailInput) setTimeout(function() { emailInput.focus(); }, 50);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (sessionStorage.getItem(STORAGE_KEY)) return;
+    if (document.body.classList.contains('shopify-design-mode')) return;
+
+    setTimeout(openPopup, DELAY_MS);
+
+    // Close on button
+    var closeBtn = document.getElementById('ss-popup-close');
+    if (closeBtn) closeBtn.addEventListener('click', dismissPopup);
+
+    var skipBtn = document.getElementById('ss-popup-skip');
+    if (skipBtn) skipBtn.addEventListener('click', dismissPopup);
+
+    // Close on overlay click
+    var overlay = document.getElementById('ss-newsletter-popup');
+    if (overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) dismissPopup();
+      });
+    }
+
+    // Close on Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') dismissPopup();
+    });
+
+    // Dismiss after successful form submit
+    var form = document.getElementById('ss-popup-form');
+    if (form) {
+      form.addEventListener('submit', function() {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      });
+    }
+  });
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Newsletter Popup",
+  "tag": "section",
+  "class": "section--newsletter-popup",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_popup",
+      "label": "Enable newsletter popup",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay_seconds",
+      "label": "Delay before showing (seconds)",
+      "min": 2, "max": 30, "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Offer badge text",
+      "default": "10% off your first order"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use _em_ and _/em_ for italic emphasis",
+      "default": "Join the _em_Stitched Soul_/em_ community"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Get pattern inspiration, maker tips, and an exclusive discount on your first order."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button label",
+      "default": "Get my 10% off"
+    },
+    {
+      "type": "text",
+      "id": "skip_text",
+      "label": "Skip link text",
+      "default": "No thanks, I prefer to pay full price"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Popup"
+    }
+  ]
+}
+{% endschema %}

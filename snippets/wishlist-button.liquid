@@ -1,0 +1,88 @@
+{%- comment -%}
+  Renders a wishlist heart button using localStorage.
+  Usage: {% render 'wishlist-button', product: product %}
+{%- endcomment -%}
+
+<button
+  type="button"
+  class="ss-wishlist-btn"
+  data-wishlist-btn
+  data-product-handle="{{ product.handle }}"
+  aria-label="Add {{ product.title | escape }} to wishlist"
+  aria-pressed="false"
+>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+(function() {
+  var STORAGE_KEY = 'ss_wishlist';
+
+  function getWishlist() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setWishlist(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function updateButtonState(btn) {
+    var handle  = btn.dataset.productHandle;
+    var list    = getWishlist();
+    var inList  = list.indexOf(handle) !== -1;
+    btn.classList.toggle('is-wishlisted', inList);
+    btn.setAttribute('aria-pressed', inList ? 'true' : 'false');
+    btn.setAttribute(
+      'aria-label',
+      inList
+        ? 'Remove from wishlist'
+        : btn.closest('[data-product-title]')
+          ? 'Add ' + btn.closest('[data-product-title]').dataset.productTitle + ' to wishlist'
+          : 'Add to wishlist'
+    );
+  }
+
+  function initWishlistButtons() {
+    document.querySelectorAll('[data-wishlist-btn]').forEach(function(btn) {
+      updateButtonState(btn);
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var handle = btn.dataset.productHandle;
+        var list   = getWishlist();
+        var idx    = list.indexOf(handle);
+        if (idx === -1) {
+          list.push(handle);
+        } else {
+          list.splice(idx, 1);
+        }
+        setWishlist(list);
+        updateButtonState(btn);
+
+        // Subtle scale animation
+        btn.style.transform = 'scale(1.25)';
+        setTimeout(function() {
+          btn.style.transform = '';
+        }, 200);
+      });
+    });
+  }
+
+  // Init on DOM ready and re-init if Shopify section is re-rendered in editor
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWishlistButtons);
+  } else {
+    initWishlistButtons();
+  }
+
+  document.addEventListener('shopify:section:load', initWishlistButtons);
+})();
+</script>

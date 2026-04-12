@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "main-collection-banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "pattern-difficulty-filter": {
+      "type": "pattern-difficulty-filter",
+      "settings": {
+        "show_difficulty_filter": true,
+        "label_all": "All Levels",
+        "label_beginner": "Beginner",
+        "label_intermediate": "Intermediate",
+        "label_advanced": "Advanced"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "filters_layout": "vertical",
+        "enable_sorting": true,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "show_filter_product_count": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main-collection-banner",
+    "pattern-difficulty-filter",
+    "product-grid"
+  ]
+}

@@ -1,0 +1,355 @@
+{% style %}
+  #shopify-section-{{ section.id }} .ss-hero {
+    position:   relative;
+    min-height: {{ section.settings.hero_height }};
+    display:    flex;
+    align-items: center;
+    overflow:   hidden;
+    background-color: var(--ss-charcoal);
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__bg {
+    position:   absolute;
+    inset:      0;
+    background-size: cover;
+    background-position: {{ section.settings.image_position }};
+    background-repeat: no-repeat;
+    {% if section.settings.image != blank %}
+      background-image: url('{{ section.settings.image | image_url: width: 2400 }}');
+    {% else %}
+      background: radial-gradient(ellipse at 30% 60%, #3d2a1e 0%, var(--ss-charcoal) 70%);
+    {% endif %}
+    transform:  scale(1.04);
+    transition: transform 8s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero.is-loaded .ss-hero__bg {
+    transform: scale(1);
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__overlay {
+    position: absolute;
+    inset:    0;
+    background: linear-gradient(
+      135deg,
+      rgba(42, 31, 26, {{ section.settings.overlay_opacity | divided_by: 100.0 | plus: 0.1 }}) 0%,
+      rgba(42, 31, 26, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 60%,
+      rgba(42, 31, 26, {{ section.settings.overlay_opacity | divided_by: 100.0 | minus: 0.1 }}) 100%
+    );
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__grain {
+    position: absolute;
+    inset:    0;
+    opacity:  0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size:   256px;
+    pointer-events:    none;
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__body {
+    position:   relative;
+    z-index:    2;
+    padding-block: clamp(8rem, 14vw, 14rem);
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__inner {
+    max-width: {{ section.settings.content_width }}rem;
+    {% if section.settings.content_alignment == 'center' %}
+      margin-inline: auto;
+      text-align: center;
+    {% elsif section.settings.content_alignment == 'right' %}
+      margin-left: auto;
+      text-align: right;
+    {% endif %}
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__eyebrow {
+    display:        block;
+    font-family:    var(--ss-font-body);
+    font-size:      1.25rem;
+    font-weight:    700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color:          var(--ss-dusty-rose-light);
+    margin-bottom:  1.6rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__heading {
+    font-family: var(--ss-font-heading);
+    font-size:   clamp(3.6rem, 7vw, 7.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color:       var(--ss-warm-white);
+    margin:      0 0 2.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__heading em {
+    font-style: italic;
+    color:      var(--ss-dusty-rose-light);
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__sub {
+    font-family: var(--ss-font-body);
+    font-size:   clamp(1.6rem, 2.2vw, 1.9rem);
+    line-height: 1.7;
+    color:       rgba(254, 252, 250, 0.82);
+    margin-bottom: 3.6rem;
+    max-width: 54ch;
+    {% if section.settings.content_alignment == 'center' %}
+      margin-inline: auto;
+    {% endif %}
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__btn-pair {
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       1.4rem;
+    {% if section.settings.content_alignment == 'center' %}
+      justify-content: center;
+    {% elsif section.settings.content_alignment == 'right' %}
+      justify-content: flex-end;
+    {% endif %}
+  }
+
+  #shopify-section-{{ section.id }} .ss-hero__scroll {
+    position:      absolute;
+    bottom:        3rem;
+    left:          50%;
+    transform:     translateX(-50%);
+    z-index:       2;
+    color:         rgba(254, 252, 250, 0.5);
+    display:       flex;
+    flex-direction: column;
+    align-items:   center;
+    gap:           0.8rem;
+    font-size:     1.1rem;
+    font-family:   var(--ss-font-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation:     ss-bounce 2.2s ease-in-out infinite;
+  }
+
+  @keyframes ss-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(6px); }
+  }
+
+  @media (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ss-hero__btn-pair { flex-direction: column; }
+    #shopify-section-{{ section.id }} .ss-btn { text-align: center; justify-content: center; }
+  }
+{% endstyle %}
+
+<section
+  class="ss-hero"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="stitched-hero"
+>
+  <div class="ss-hero__bg"></div>
+  <div class="ss-hero__overlay"></div>
+  <div class="ss-hero__grain"></div>
+
+  <div class="ss-hero__body ss-container">
+    <div class="ss-hero__inner">
+
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="ss-hero__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h1 class="ss-hero__heading">
+        {{ section.settings.heading | replace: '_em_', '<em>' | replace: '_/em_', '</em>' }}
+      </h1>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="ss-hero__sub">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+
+      <div class="ss-hero__btn-pair">
+        {%- if section.settings.button1_label != blank -%}
+          <a
+            href="{{ section.settings.button1_link | default: '/collections/all' }}"
+            class="ss-btn ss-btn--primary"
+          >
+            {{ section.settings.button1_label }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button2_label != blank -%}
+          <a
+            href="{{ section.settings.button2_link | default: '/pages/about' }}"
+            class="ss-btn ss-btn--outline-white"
+          >
+            {{ section.settings.button2_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+
+  {%- if section.settings.show_scroll_indicator -%}
+    <div class="ss-hero__scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="7" y="5" width="2" height="5" rx="1" fill="currentColor"/>
+      </svg>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function() {
+    var section = document.getElementById('shopify-section-{{ section.id }}').querySelector('.ss-hero');
+    if (section) {
+      requestAnimationFrame(function() {
+        section.classList.add('is-loaded');
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Handcrafted with love"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Wrap words in _em_ and _/em_ to italicize them (e.g. Every stitch _em_tells_/em_ a story)",
+      "default": "Every stitch _em_tells_/em_ a story"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover beautiful knitting & stitching patterns — crafted for makers of all levels."
+    },
+    {
+      "type": "text",
+      "id": "button1_label",
+      "label": "Primary button label",
+      "default": "Shop Patterns"
+    },
+    {
+      "type": "url",
+      "id": "button1_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Secondary button label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center",    "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "center left",   "label": "Left" },
+        { "value": "center right",  "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 20, "max": 80, "step": 5,
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "hero_height",
+      "label": "Hero height",
+      "options": [
+        { "value": "60vh",  "label": "Short (60vh)" },
+        { "value": "80vh",  "label": "Medium (80vh)" },
+        { "value": "100vh", "label": "Full screen (100vh)" }
+      ],
+      "default": "90vh"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content max-width (rem)",
+      "min": 40, "max": 90, "step": 5,
+      "default": 75
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_indicator",
+      "label": "Show scroll indicator",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "settings": {
+        "eyebrow": "Handcrafted with love",
+        "heading": "Every stitch _em_tells_/em_ a story",
+        "subheading": "Discover beautiful knitting & stitching patterns — crafted for makers of all levels.",
+        "button1_label": "Shop Patterns",
+        "button1_link": "shopify://collections/all",
+        "button2_label": "Our Story",
+        "button2_link": "shopify://pages/about",
+        "overlay_opacity": 50,
+        "hero_height": "90vh",
+        "content_alignment": "center",
+        "show_scroll_indicator": true
+      }
+    }
+  ]
+}
+{% endschema %}

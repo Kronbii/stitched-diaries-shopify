@@ -1,0 +1,246 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background-color: var(--ss-charcoal);
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__inner {
+    display:       flex;
+    align-items:   center;
+    justify-content: space-between;
+    flex-wrap:     wrap;
+    gap:           1.2rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__heading {
+    font-family: var(--ss-font-heading) !important;
+    font-size:   clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 600;
+    color:       var(--ss-warm-white);
+    font-style:  italic;
+    margin:      0;
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__handle-link {
+    display:        inline-flex;
+    align-items:    center;
+    gap:            0.6rem;
+    font-family:    var(--ss-font-body);
+    font-size:      1.4rem;
+    font-weight:    700;
+    letter-spacing: 0.06em;
+    color:          var(--ss-dusty-rose-light);
+    text-decoration: none;
+    transition:     color var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-ig__handle-link:hover {
+    color: var(--ss-warm-white);
+  }
+  #shopify-section-{{ section.id }} .ss-ig__handle-link svg {
+    width: 2rem; height: 2rem;
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__grid {
+    display:               grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap:                   3px;
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__item {
+    position:    relative;
+    aspect-ratio: 1;
+    overflow:    hidden;
+    display:     block;
+    text-decoration: none;
+    background:  var(--ss-taupe);
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__item img,
+  #shopify-section-{{ section.id }} .ss-ig__item .ss-ig__placeholder {
+    width:      100%;
+    height:     100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  #shopify-section-{{ section.id }} .ss-ig__item:hover img {
+    transform: scale(1.08);
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__placeholder {
+    background: linear-gradient(135deg, var(--ss-taupe) 0%, var(--ss-charcoal) 100%);
+    display:    flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.2);
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__overlay {
+    position:   absolute;
+    inset:      0;
+    background: rgba(42, 31, 26, 0.72);
+    display:    flex;
+    align-items: center;
+    justify-content: center;
+    padding:    1.2rem;
+    opacity:    0;
+    transition: opacity var(--ss-transition);
+  }
+  #shopify-section-{{ section.id }} .ss-ig__item:hover .ss-ig__overlay {
+    opacity: 1;
+  }
+
+  #shopify-section-{{ section.id }} .ss-ig__caption {
+    font-family: var(--ss-font-body);
+    font-size:   1.2rem;
+    color:       var(--ss-warm-white);
+    text-align:  center;
+    line-height: 1.5;
+    display:     -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow:    hidden;
+  }
+
+  @media (max-width: 899px) {
+    #shopify-section-{{ section.id }} .ss-ig__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 479px) {
+    #shopify-section-{{ section.id }} .ss-ig__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+{% endstyle %}
+
+<div class="ss-section-pad" style="background-color: var(--ss-charcoal);">
+  <div class="ss-container">
+
+    <div class="ss-ig__inner">
+      <h2 class="ss-ig__heading">
+        {%- if section.settings.heading != blank -%}
+          {{ section.settings.heading }}
+        {%- else -%}
+          Follow our journey
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.instagram_handle != blank -%}
+        <a
+          href="{{ section.settings.instagram_url | default: 'https://instagram.com' }}"
+          class="ss-ig__handle-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow us on Instagram"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          @{{ section.settings.instagram_handle }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="ss-ig__grid">
+      {%- for block in section.blocks -%}
+        {%- assign ig_link = block.settings.link | default: section.settings.instagram_url | default: '#' -%}
+        <a
+          href="{{ ig_link }}"
+          class="ss-ig__item"
+          target="_blank"
+          rel="noopener noreferrer"
+          {{ block.shopify_attributes }}
+          aria-label="{{ block.settings.caption | escape | default: 'Instagram post' }}"
+        >
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 400, height: 400, crop: 'center' }}"
+              alt="{{ block.settings.image.alt | escape | default: block.settings.caption | escape }}"
+              loading="lazy"
+              width="400"
+              height="400"
+            >
+          {%- else -%}
+            <div class="ss-ig__placeholder">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+              </svg>
+            </div>
+          {%- endif -%}
+          {%- if block.settings.caption != blank -%}
+            <div class="ss-ig__overlay">
+              <p class="ss-ig__caption">{{ block.settings.caption }}</p>
+            </div>
+          {%- else -%}
+            <div class="ss-ig__overlay">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true">
+                <path d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+              </svg>
+            </div>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Instagram Feed",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Follow our journey"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "Instagram handle",
+      "info": "Without the @ symbol",
+      "default": "stitchedsoul"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram profile URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Instagram Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Post image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption (shown on hover)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Post link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram Feed",
+      "blocks": [
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" }
+      ]
+    }
+  ]
+}
+{% endschema %}

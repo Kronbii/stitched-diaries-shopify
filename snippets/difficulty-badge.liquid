@@ -1,0 +1,43 @@
+{%- comment -%}
+  Renders a color-coded difficulty badge pill.
+  Reads from: product.metafields.custom.difficulty
+  Usage: {% render 'difficulty-badge', product: product %}
+{%- endcomment -%}
+
+{%- liquid
+  assign difficulty = ''
+  if product.metafields.custom.difficulty != blank
+    assign difficulty = product.metafields.custom.difficulty | downcase
+  elsif product.tags contains 'beginner'
+    assign difficulty = 'beginner'
+  elsif product.tags contains 'intermediate'
+    assign difficulty = 'intermediate'
+  elsif product.tags contains 'advanced'
+    assign difficulty = 'advanced'
+  endif
+-%}
+
+{%- if difficulty != blank -%}
+  {%- liquid
+    case difficulty
+      when 'beginner'
+        assign badge_class = 'ss-pill--beginner'
+        assign badge_label = 'Beginner'
+      when 'intermediate'
+        assign badge_class = 'ss-pill--intermediate'
+        assign badge_label = 'Intermediate'
+      when 'advanced'
+        assign badge_class = 'ss-pill--advanced'
+        assign badge_label = 'Advanced'
+      else
+        assign badge_class = 'ss-pill--beginner'
+        assign badge_label = difficulty | capitalize
+    endcase
+  -%}
+  <span class="ss-pill {{ badge_class }}" aria-label="Difficulty: {{ badge_label }}">
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="5" r="4"/>
+    </svg>
+    {{ badge_label }}
+  </span>
+{%- endif -%}

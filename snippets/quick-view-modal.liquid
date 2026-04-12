@@ -1,0 +1,152 @@
+{%- comment -%}
+  Quick View modal overlay + trigger button.
+  Uses Shopify Section Rendering API to fetch product form.
+  Usage: {% render 'quick-view-modal', product: product %}
+{%- endcomment -%}
+
+<button
+  type="button"
+  class="ss-quick-view-btn"
+  data-qv-trigger
+  data-product-handle="{{ product.handle }}"
+  data-product-url="{{ product.url }}"
+  aria-label="Quick view {{ product.title | escape }}"
+  aria-haspopup="dialog"
+>
+  Quick view
+</button>
+
+{%- comment %} The modal shell is rendered once by theme.liquid (via newsletter-popup section), 
+  but for standalone use we output it here if not already present. {% endcomment -%}
+
+<script>
+(function() {
+  // Only initialise once
+  if (window.__ssQvInit) return;
+  window.__ssQvInit = true;
+
+  // Create modal if not present
+  function ensureModal() {
+    if (document.getElementById('ss-qv-overlay')) return;
+    var overlay = document.createElement('div');
+    overlay.className = 'ss-qv-overlay';
+    overlay.id        = 'ss-qv-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('aria-label', 'Quick view');
+    overlay.innerHTML = [
+      '<div class="ss-qv-modal" id="ss-qv-modal">',
+        '<button class="ss-qv-close" id="ss-qv-close" aria-label="Close quick view" type="button">&times;</button>',
+        '<div class="ss-qv-content" id="ss-qv-content">',
+          '<p class="ss-qv-loading">Loading&hellip;</p>',
+        '</div>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(overlay);
+
+    // Close handlers
+    document.getElementById('ss-qv-close').addEventListener('click', closeModal);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  }
+
+  function openModal() {
+    var overlay = document.getElementById('ss-qv-overlay');
+    if (!overlay) return;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    // Focus close button
+    var closeBtn = document.getElementById('ss-qv-close');
+    if (closeBtn) setTimeout(function() { closeBtn.focus(); }, 50);
+  }
+
+  function closeModal() {
+    var overlay = document.getElementById('ss-qv-overlay');
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    // Clear content after transition
+    setTimeout(function() {
+      var content = document.getElementById('ss-qv-content');
+      if (content) content.innerHTML = '<p class="ss-qv-loading">Loading&hellip;</p>';
+    }, 300);
+    // Return focus to trigger
+    if (window.__ssQvLastTrigger) {
+      window.__ssQvLastTrigger.focus();
+      window.__ssQvLastTrigger = null;
+    }
+  }
+
+  function fetchProduct(handle, productUrl) {
+    var url = '/products/' + handle + '?sections=main-product';
+    return fetch(url, { credentials: 'same-origin' })
+      .then(function(response) {
+        if (!response.ok) throw new Error('Network error');
+        return response.json();
+      })
+      .then(function(data) {
+        // Shopify returns { "main-product": "<html>..." }
+        return data['main-product'] || '';
+      });
+  }
+
+  function handleTriggerClick(e) {
+    var btn    = e.currentTarget;
+    var handle = btn.dataset.productHandle;
+    var url    = btn.dataset.productUrl;
+    if (!handle) return;
+
+    window.__ssQvLastTrigger = btn;
+    ensureModal();
+    openModal();
+
+    var content = document.getElementById('ss-qv-content');
+    if (content) {
+      content.innerHTML = '<p class="ss-qv-loading">Loading&hellip;</p>';
+    }
+
+    fetchProduct(handle, url)
+      .then(function(html) {
+        if (!html) {
+          // Fallback: link to product page
+          if (content) {
+            content.innerHTML = '<div style="text-align:center;padding:3rem;"><p style="font-family:var(--ss-font-body);color:var(--ss-taupe);margin-bottom:2rem;">Preview not available.</p><a href="' + (url || '/products/' + handle) + '" class="ss-btn ss-btn--primary">View full product</a></div>';
+          }
+          return;
+        }
+        // Create a temp container and extract just the main-product section contents
+        var temp = document.createElement('div');
+        temp.innerHTML = html;
+        // Remove scripts to avoid double-registration issues
+        temp.querySelectorAll('script').forEach(function(s) { s.remove(); });
+        if (content) content.innerHTML = temp.innerHTML;
+      })
+      .catch(function() {
+        if (content) {
+          content.innerHTML = '<div style="text-align:center;padding:3rem;"><p style="font-family:var(--ss-font-body);color:var(--ss-taupe);margin-bottom:2rem;">Could not load preview.</p><a href="' + (url || '/products/' + handle) + '" class="ss-btn ss-btn--primary">View product</a></div>';
+        }
+      });
+  }
+
+  function initTriggers() {
+    document.querySelectorAll('[data-qv-trigger]').forEach(function(btn) {
+      btn.removeEventListener('click', handleTriggerClick);
+      btn.addEventListener('click', handleTriggerClick);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTriggers);
+  } else {
+    initTriggers();
+  }
+  document.addEventListener('shopify:section:load', initTriggers);
+})();
+</script>
