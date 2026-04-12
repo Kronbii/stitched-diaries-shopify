@@ -15,9 +15,7 @@
 store    = "stitched-diaries.myshopify.com"
 password = ""            # Leave empty — CLI will prompt (or set SHOPIFY_CLI_THEME_TOKEN env var)
 theme_id = ""            # Fill in after first push (get from Shopify Admin > Online Store > Themes)
-ignore   = [
-  "config/settings_data.json"   # Don't overwrite live settings on push
-]
+ignore   = []
 
 [environments.development]
 store    = "stitched-diaries.myshopify.com"
