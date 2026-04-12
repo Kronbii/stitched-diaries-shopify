@@ -12,7 +12,7 @@
 # Documentation: https://shopify.dev/docs/storefronts/themes/tools/cli/theme-commands
 
 [environments.production]
-store    = "your-store.myshopify.com"
+store    = "stitched-diaries.myshopify.com"
 password = ""            # Leave empty — CLI will prompt (or set SHOPIFY_CLI_THEME_TOKEN env var)
 theme_id = ""            # Fill in after first push (get from Shopify Admin > Online Store > Themes)
 ignore   = [
@@ -20,6 +20,6 @@ ignore   = [
 ]
 
 [environments.development]
-store    = "your-store.myshopify.com"
+store    = "stitched-diaries.myshopify.com"
 password = ""
 ignore   = []

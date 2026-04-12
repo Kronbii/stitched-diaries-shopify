@@ -94,15 +94,20 @@
     <div class="ss-values__grid">
       {%- for block in section.blocks -%}
         {%- liquid
-          case block.settings.icon
-            when 'yarn'     then assign icon_svg = icon_yarn
-            when 'needle'   then assign icon_svg = icon_needle
-            when 'download' then assign icon_svg = icon_download
-            when 'heart'    then assign icon_svg = icon_heart
-            when 'star'     then assign icon_svg = icon_star
-            when 'lock'     then assign icon_svg = icon_lock
-            else                 assign icon_svg = icon_yarn
-          endcase
+          assign icon_svg = icon_yarn
+          if block.settings.icon == 'yarn'
+            assign icon_svg = icon_yarn
+          elsif block.settings.icon == 'needle'
+            assign icon_svg = icon_needle
+          elsif block.settings.icon == 'download'
+            assign icon_svg = icon_download
+          elsif block.settings.icon == 'heart'
+            assign icon_svg = icon_heart
+          elsif block.settings.icon == 'star'
+            assign icon_svg = icon_star
+          elsif block.settings.icon == 'lock'
+            assign icon_svg = icon_lock
+          endif
         -%}
         <div class="ss-value" {{ block.shopify_attributes }}>
           <div class="ss-value__icon-wrap">
