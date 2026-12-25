@@ -30,11 +30,9 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
-        "filters_layout": "vertical",
         "enable_sorting": true,
         "enable_filtering": true,
         "filter_type": "vertical",
-        "show_filter_product_count": true,
         "padding_top": 36,
         "padding_bottom": 36
       }
