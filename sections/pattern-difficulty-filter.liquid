@@ -120,9 +120,12 @@
         {%- for diff in difficulties -%}
           {%- liquid
             case diff
-              when 'beginner'     then assign diff_label = section.settings.label_beginner | default: 'Beginner'
-              when 'intermediate' then assign diff_label = section.settings.label_intermediate | default: 'Intermediate'
-              when 'advanced'     then assign diff_label = section.settings.label_advanced | default: 'Advanced'
+              when 'beginner'
+                assign diff_label = section.settings.label_beginner | default: 'Beginner'
+              when 'intermediate'
+                assign diff_label = section.settings.label_intermediate | default: 'Intermediate'
+              when 'advanced'
+                assign diff_label = section.settings.label_advanced | default: 'Advanced'
             endcase
 
             if base_url_with_sort contains '?'
