@@ -233,7 +233,7 @@
         "subtext": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>Get pattern inspiration, new releases, and 10% off your first order.<\\/p>"
+            "text": "<p>Get pattern inspiration, new releases, and 10% off your first order.<\\/p>"
           }
         },
         "form": {
